@@ -61,6 +61,45 @@ function switchRow(settings, key, title, subtitle = '') {
     return row;
 }
 
+/** Depth-first search for a child widget of the given class. */
+function findWidget(widget, type) {
+    if (widget instanceof type)
+        return widget;
+    for (let c = widget.get_first_child(); c; c = c.get_next_sibling()) {
+        const found = findWidget(c, type);
+        if (found)
+            return found;
+    }
+    return null;
+}
+
+/**
+ * Adw.PreferencesWindow shows the tabs at the bottom only when the window
+ * is narrow. Use its own bottom bar always, and the window title on top.
+ * If its inner widgets ever change, the tabs simply stay on top.
+ */
+function moveTabsToBottom(window) {
+    const bar = findWidget(window, Adw.ViewSwitcherBar);
+    // The bottom bar has a ViewSwitcher of its own, so look in the header.
+    const header = findWidget(window, Adw.HeaderBar);
+    const top = header && findWidget(header, Adw.ViewSwitcher);
+    const titleStack = top?.get_parent();
+    if (!bar || !(titleStack instanceof Gtk.Stack))
+        return;
+    const title = findWidget(titleStack, Adw.WindowTitle);
+    if (!title)
+        return;
+
+    const apply = () => {
+        bar.reveal = true;
+        titleStack.visible_child = title;
+    };
+    // Adw puts the tabs back on top when the window is resized.
+    titleStack.connect('notify::visible-child', apply);
+    bar.connect('notify::reveal', apply);
+    apply();
+}
+
 export default class SoftCornersPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
@@ -82,6 +121,7 @@ export default class SoftCornersPreferences extends ExtensionPreferences {
         window.add(this._appearancePage(settings, window));
         window.add(this._windowsPage(settings, window));
         window.add(buildAboutPage({window, info: aboutInfo(this.metadata, this.path)}));
+        moveTabsToBottom(window);
     }
 
     // --- Page 1: how the corners look --------------------------------------
