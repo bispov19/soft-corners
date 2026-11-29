@@ -1,0 +1,6 @@
+[
+  {"file": "screenshots/01-rounded-windows.png", "caption": "Rounded corners on every window"},
+  {"file": "screenshots/02-corner-radius.png", "caption": "The same window corner without rounding, at 10 px (default) and at 24 px"},
+  {"file": "screenshots/03-border.png", "caption": "Optional border along the rounded edge"},
+  {"file": "screenshots/04-preferences.png", "caption": "Appearance settings"}
+]
