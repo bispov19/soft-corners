@@ -1,4 +1,7 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// Soft Corners
+// Copyright (c) 2026 Vinícius de Souza Bispo
+// SPDX-License-Identifier: LicenseRef-MIT-Attribution
+// see LICENSE file
 
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
@@ -31,6 +34,7 @@ export default class SoftCornersPreferences extends ExtensionPreferences {
 
         window.add(this._appearancePage(settings, window));
         window.add(this._windowsPage(settings, window));
+        window.add(this._aboutPage(window));
     }
 
     // --- Page 1: how the corners look --------------------------------------
@@ -235,6 +239,37 @@ export default class SoftCornersPreferences extends ExtensionPreferences {
             return false;
         });
         rebuild();
+    }
+
+    // --- Page 3: about -----------------------------------------------------
+    _aboutPage(window) {
+        const page = new Adw.PreferencesPage({
+            title: 'Sobre',
+            icon_name: 'help-about-symbolic',
+        });
+
+        const about = new Adw.PreferencesGroup({title: this.metadata.name});
+        page.add(about);
+        about.add(new Adw.ActionRow({
+            title: 'Autor',
+            subtitle: 'Vinícius de Souza Bispo',
+        }));
+        about.add(new Adw.ActionRow({
+            title: 'Licença',
+            subtitle: 'MIT com atribuição obrigatória (LicenseRef-MIT-Attribution)',
+        }));
+
+        const repoRow = new Adw.ActionRow({
+            title: 'Repositório',
+            subtitle: this.metadata.url,
+            activatable: true,
+        });
+        repoRow.add_suffix(new Gtk.Image({icon_name: 'adw-external-link-symbolic'}));
+        repoRow.connect('activated', () =>
+            new Gtk.UriLauncher({uri: this.metadata.url}).launch(window, null, null));
+        about.add(repoRow);
+
+        return page;
     }
 
     _chooseApp(parent, onChosen) {

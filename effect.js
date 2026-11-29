@@ -1,4 +1,7 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// Soft Corners
+// Copyright (c) 2026 Vinícius de Souza Bispo
+// SPDX-License-Identifier: LicenseRef-MIT-Attribution
+// see LICENSE file
 //
 // SoftCornersEffect: a single Clutter.ShaderEffect applied directly to a
 // Meta.WindowActor. Everything happens in one fragment shader: clipping the

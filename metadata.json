@@ -5,7 +5,10 @@
   "shell-version": [
     "51"
   ],
-  "url": "https://github.com/viniciusbispo19/soft-corners",
+  "author": "Vinícius de Souza Bispo",
+  "url": "https://github.com/bispov19/soft-corners",
+  "author-url": "https://github.com/bispov19",
+  "license": "LicenseRef-MIT-Attribution",
   "version-name": "0.3.0",
   "settings-schema": "org.gnome.shell.extensions.soft-corners"
 }
