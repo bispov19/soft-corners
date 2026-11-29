@@ -6,14 +6,23 @@
   see LICENSE file
 -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23232b"/><stop offset="1" stop-color="#0d0d11"/></linearGradient>
-    <linearGradient id="win" gradientUnits="userSpaceOnUse" x1="56" y1="68" x2="200" y2="188"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23232b"/>
+      <stop offset="1" stop-color="#0d0d11"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
   <rect x="8.75" y="8.75" width="238.5" height="238.5" rx="55.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
-  <path d="M136 68 H100 A44 44 0 0 0 56 112 V144 A44 44 0 0 0 100 188 H156 A44 44 0 0 0 200 144 V132" fill="none" stroke="url(#win)" stroke-width="15" stroke-linecap="round"/>
-  <path d="M164 68 A36 36 0 0 1 200 104" fill="none" stroke="#ffb347" stroke-width="15" stroke-linecap="round"/>
-  <circle cx="98" cy="110" r="8.5" fill="url(#win)"/>
-  <circle cx="126" cy="110" r="8.5" fill="url(#win)"/>
+  <rect x="48" y="84" width="140" height="108" rx="44" fill="none" stroke="url(#win)" stroke-width="15"/>
+  <circle cx="92" cy="122" r="8.5" fill="url(#win)"/>
+  <circle cx="120" cy="122" r="8.5" fill="url(#win)"/>
+  <circle cx="201" cy="71" r="15" fill="#ffb347"/>
 </svg>

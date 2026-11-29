@@ -6,9 +6,12 @@
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+
+import {buildAboutPage} from './prefs/aboutPage.js';
 
 const normalizeId = id => id.trim().replace(/\.desktop$/, '');
 
@@ -18,6 +21,39 @@ const CORNERS = [
     ['round-bottom-left', 'Inferior esquerdo'],
     ['round-bottom-right', 'Inferior direito'],
 ];
+
+// Data shown on the "About" page (drawn by prefs/aboutPage.js).
+function aboutInfo(metadata, extensionPath) {
+    return {
+        name: metadata.name,
+        description: 'Cantos arredondados e suaves em todas as janelas do GNOME Shell.',
+        version: metadata['version-name'] ?? String(metadata.version ?? '?'),
+        license: 'MIT + Attribution',
+        repoUrl: metadata.url,
+        logoPath: GLib.build_filenamev([extensionPath, 'icons', 'soft-corners-mark.svg']),
+        author: {name: 'ViniB19', role: 'Web Developer · Autor e mantenedor'},
+        features: [
+            'Cantos contínuos no estilo do macOS',
+            'Raio e suavidade ajustáveis',
+            'Escolha de quais cantos arredondar',
+            'Sombra nativa arredondada',
+            'Borda com cor e espessura',
+            'Compatível com janelas balançando',
+            'Exceções por aplicativo',
+        ],
+    };
+}
+
+// Loads prefs.css; returns a function that removes it, so reopening the
+// window does not stack copies.
+function loadCss(extensionPath) {
+    const display = Gdk.Display.get_default();
+    const provider = new Gtk.CssProvider();
+    provider.load_from_path(GLib.build_filenamev([extensionPath, 'prefs.css']));
+    Gtk.StyleContext.add_provider_for_display(display, provider,
+        Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+    return () => Gtk.StyleContext.remove_provider_for_display(display, provider);
+}
 
 function switchRow(settings, key, title, subtitle = '') {
     const row = new Adw.SwitchRow({title, subtitle});
@@ -32,9 +68,20 @@ export default class SoftCornersPreferences extends ExtensionPreferences {
         window._settings = settings;
         window.set_default_size(640, 760);
 
+        // Make icons/ available by name (the "About" tab icon).
+        const iconTheme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default());
+        const iconsDir = GLib.build_filenamev([this.path, 'icons']);
+        if (!iconTheme.get_search_path().includes(iconsDir))
+            iconTheme.add_search_path(iconsDir);
+        const unloadCss = loadCss(this.path);
+        window.connect('close-request', () => {
+            unloadCss();
+            return false;
+        });
+
         window.add(this._appearancePage(settings, window));
         window.add(this._windowsPage(settings, window));
-        window.add(this._aboutPage(window));
+        window.add(buildAboutPage({window, info: aboutInfo(this.metadata, this.path)}));
     }
 
     // --- Page 1: how the corners look --------------------------------------
@@ -239,37 +286,6 @@ export default class SoftCornersPreferences extends ExtensionPreferences {
             return false;
         });
         rebuild();
-    }
-
-    // --- Page 3: about -----------------------------------------------------
-    _aboutPage(window) {
-        const page = new Adw.PreferencesPage({
-            title: 'Sobre',
-            icon_name: 'help-about-symbolic',
-        });
-
-        const about = new Adw.PreferencesGroup({title: this.metadata.name});
-        page.add(about);
-        about.add(new Adw.ActionRow({
-            title: 'Autor',
-            subtitle: 'Vinícius de Souza Bispo',
-        }));
-        about.add(new Adw.ActionRow({
-            title: 'Licença',
-            subtitle: 'MIT com atribuição obrigatória (LicenseRef-MIT-Attribution)',
-        }));
-
-        const repoRow = new Adw.ActionRow({
-            title: 'Repositório',
-            subtitle: this.metadata.url,
-            activatable: true,
-        });
-        repoRow.add_suffix(new Gtk.Image({icon_name: 'adw-external-link-symbolic'}));
-        repoRow.connect('activated', () =>
-            new Gtk.UriLauncher({uri: this.metadata.url}).launch(window, null, null));
-        about.add(repoRow);
-
-        return page;
     }
 
     _chooseApp(parent, onChosen) {

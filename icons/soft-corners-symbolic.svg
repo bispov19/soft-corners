@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+<!--
+  Soft Corners
+  Copyright (c) 2026 Vinícius de Souza Bispo
+  SPDX-License-Identifier: LicenseRef-MIT-Attribution
+  see LICENSE file
+-->
+  <path fill="currentColor" fill-rule="evenodd" d="M5 4.2h3.6a4.2 4.2 0 0 1 4.2 4.2v1.8a4.2 4.2 0 0 1 -4.2 4.2h-3.6a4.2 4.2 0 0 1 -4.2 -4.2v-1.8a4.2 4.2 0 0 1 4.2 -4.2zM5 5.8h3.6a2.6 2.6 0 0 1 2.6 2.6v1.8a2.6 2.6 0 0 1 -2.6 2.6h-3.6a2.6 2.6 0 0 1 -2.6 -2.6v-1.8a2.6 2.6 0 0 1 2.6 -2.6z"/>
+  <circle cx="5.1" cy="8.3" r="0.9" fill="currentColor"/>
+  <circle cx="8" cy="8.3" r="0.9" fill="currentColor"/>
+  <circle cx="13.9" cy="2.6" r="1.8" fill="currentColor"/>
+</svg>

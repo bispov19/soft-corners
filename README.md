@@ -1,4 +1,4 @@
-<p align="center"><img src="store/icon.svg" width="128" alt="Soft Corners icon"></p>
+<p align="center"><img src="icons/soft-corners-mark.svg" width="128" alt="Soft Corners icon"></p>
 
 # Soft Corners
 
